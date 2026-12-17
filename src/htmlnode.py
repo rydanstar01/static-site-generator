@@ -1,0 +1,53 @@
+class HTMLNode:
+    def __init__(self, tag: str | None = None, value: str | None = None, children: list["HTMLNode"] | None = None, props: dict[str, str] | None = None) -> None:
+        self.tag = tag
+        self.value = value
+        self.children = children
+        self.props = props
+
+    def to_html(self) -> str:
+        raise NotImplementedError("to_html method not implemented")
+
+    def props_to_html(self) -> str:
+        if self.props == None:
+            return ""
+        props_html = ""
+        for prop in self.props:
+            props_html += f' {prop}="{self.props[prop]}"'
+        return props_html
+
+    def __repr__(self) -> str:
+        return f"HTMLNode({self.tag}, {self.value}, children: {self.children}, {self.props})"
+
+class LeafNode(HTMLNode):
+    def __init__(self, tag: str | None, value: str, props: dict[str, str] = None) -> None :
+        super().__init__(tag, value, None, props)
+
+    def to_html(self) -> str:
+        if self.value == None or len(self.value) == 0:
+            raise ValueError("invalid HTML: no value")
+        if self.tag == None:
+            return f"{self.value}"
+        else:
+            return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
+
+    def __repr__(self) -> str:
+        return f"LeafNode({self.tag}, {self.value}, {self.props})"
+
+class ParentNode(HTMLNode):
+    def __init__(self, tag: str, children: list["HTMLNode"], props: dict[str: str] | None = None) -> None:
+        super().__init__(tag, None, children, props)
+
+    def to_html(self) -> str:
+        if self.tag == None:
+            raise ValueError("invalid HTML: no tag")
+        if self.children == None:
+            raise ValueError("invalid HTML: no children")
+        else:
+            child_string = ""
+            for child in self.children:
+                child_string += child.to_html()
+            return f"<{self.tag}{self.props_to_html()}>{child_string}</{self.tag}>"
+
+    def __repr__(self) -> str:
+        return f"ParentNode({self.tag}, children: {self.children}, {self.props})"
