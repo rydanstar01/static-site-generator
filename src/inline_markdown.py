@@ -1,7 +1,7 @@
 from textnode import TextType, TextNode
 import re
 
-# splits text nodes using delimiters
+# splits text nodes using delimiters except links and images
 def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: TextType) -> list[TextNode]:
     new_nodes = []
     for old_node in old_nodes:
@@ -32,25 +32,6 @@ def extract_markdown_links(text: str) -> list[tuple[str, str]]:
     links_and_text = re.findall(r"(?<!!)\[([^\[\]]*)\]\(([^\(\)]*)\)", text)
     return links_and_text
 
-# Test Implementation: shoddy approach
-# def split_nodes_image(old_nodes: list[TextNode]) -> list[TextNode]:
-#     new_nodes = []
-#     for old_node in old_nodes:
-#         if old_node.text_type != TextType.TEXT:
-#             new_nodes.append(old_node)
-#             continue
-#         extracted_images = extract_markdown_images(old_node.text)
-#         remaining = old_node.text
-#         for extracted_image in extracted_images:
-#             before, after = remaining.split(f"![{extracted_image[0]}]({extracted_image[1]})", maxsplit=1)
-#             if len(before) > 0:
-#                 new_nodes.append(TextNode(before, TextType.TEXT))
-#             new_nodes.append(TextNode(extracted_image[0], TextType.IMAGE, extracted_image[1]))
-#             remaining = after
-#         if len(remaining) > 0 :
-#             new_nodes.append(TextNode(remaining, TextType.TEXT))
-#     return new_nodes
-
 # splits text nodes using images
 def split_nodes_image(old_nodes: list[TextNode]) -> list[TextNode]:
     new_nodes = []
@@ -74,25 +55,6 @@ def split_nodes_image(old_nodes: list[TextNode]) -> list[TextNode]:
         if original_text != "":
             new_nodes.append(TextNode(original_text, TextType.TEXT))
     return new_nodes
-
-# Test Implementation: shoddy approach
-# def split_nodes_link(old_nodes: list[TextNode]) -> list[TextNode]:
-#     new_nodes = []
-#     for old_node in old_nodes:
-#         if old_node.text_type != TextType.TEXT:
-#             new_nodes.append(old_node)
-#             continue
-#         extracted_links = extract_markdown_links(old_node.text)
-#         remaining = old_node.text
-#         for extracted_link in extracted_links:
-#             before, after = remaining.split(f"[{extracted_link[0]}]({extracted_link[1]})", maxsplit=1)
-#             if len(before) > 0:
-#                 new_nodes.append(TextNode(before, TextType.TEXT))
-#             new_nodes.append(TextNode(extracted_link[0], TextType.LINK, extracted_link[1]))
-#             remaining = after
-#         if len(remaining) > 0 :
-#             new_nodes.append(TextNode(remaining, TextType.TEXT))
-#     return new_nodes
 
 # splits text nodes using links
 def split_nodes_link(old_nodes: list[TextNode]) -> list[TextNode]:
@@ -127,4 +89,46 @@ def text_to_textnodes(text: str) -> list[TextNode]:
     nodes = split_nodes_image(nodes)
     nodes = split_nodes_link(nodes)
     return nodes
+
+
+# Test Implementation: shoddy approach
+# def split_nodes_image(old_nodes: list[TextNode]) -> list[TextNode]:
+#     new_nodes = []
+#     for old_node in old_nodes:
+#         if old_node.text_type != TextType.TEXT:
+#             new_nodes.append(old_node)
+#             continue
+#         extracted_images = extract_markdown_images(old_node.text)
+#         remaining = old_node.text
+#         for extracted_image in extracted_images:
+#             before, after = remaining.split(f"![{extracted_image[0]}]({extracted_image[1]})", maxsplit=1)
+#             if len(before) > 0:
+#                 new_nodes.append(TextNode(before, TextType.TEXT))
+#             new_nodes.append(TextNode(extracted_image[0], TextType.IMAGE, extracted_image[1]))
+#             remaining = after
+#         if len(remaining) > 0 :
+#             new_nodes.append(TextNode(remaining, TextType.TEXT))
+#     return new_nodes
+
+# splits text nodes using images
+
+# Test Implementation: shoddy approach
+# def split_nodes_link(old_nodes: list[TextNode]) -> list[TextNode]:
+#     new_nodes = []
+#     for old_node in old_nodes:
+#         if old_node.text_type != TextType.TEXT:
+#             new_nodes.append(old_node)
+#             continue
+#         extracted_links = extract_markdown_links(old_node.text)
+#         remaining = old_node.text
+#         for extracted_link in extracted_links:
+#             before, after = remaining.split(f"[{extracted_link[0]}]({extracted_link[1]})", maxsplit=1)
+#             if len(before) > 0:
+#                 new_nodes.append(TextNode(before, TextType.TEXT))
+#             new_nodes.append(TextNode(extracted_link[0], TextType.LINK, extracted_link[1]))
+#             remaining = after
+#         if len(remaining) > 0 :
+#             new_nodes.append(TextNode(remaining, TextType.TEXT))
+#     return new_nodes
+
 

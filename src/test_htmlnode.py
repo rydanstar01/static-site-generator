@@ -43,7 +43,29 @@ class TestHTMLNode(unittest.TestCase):
             parent_node.to_html(),
             "<div><span><b>grandchild</b></span></div>",
         )
-    
+
+    def test_props_to_html_multiple(self):
+        node = HTMLNode(
+            "a",
+            "Boot.dev",
+            None,
+            {"href": "https://boot.dev", "target": "_blank"}
+        )
+        self.assertEqual(
+            node.props_to_html(),
+            ' href="https://boot.dev" target="_blank"'
+        )
+
+    def test_parent_node_multiple_children(self):
+        child1 = LeafNode("b", "Bold")
+        child2 = LeafNode("i", "Italic")
+
+        parent = ParentNode("p", [child1, child2])
+
+        self.assertEqual(
+            parent.to_html(),
+            "<p><b>Bold</b><i>Italic</i></p>"
+        )
 
 if __name__ == '__main__':
     unittest.main()

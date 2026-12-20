@@ -47,10 +47,13 @@ class TestTextNode(unittest.TestCase):
             TextNode(" word", TextType.TEXT),
         ])
 
-    def no_delimiter(self):
+    def test_no_delimiter(self):
         node = TextNode("plain text", TextType.TEXT)
-        new_nodes = split_nodes_delimiter([node], '`', TextType.CODE)
-        self.assertEqual(new_nodes, [TextNode([node], '`', TextType.CODE)])
+        new_nodes = split_nodes_delimiter([node], "`", TextType.CODE)
+
+        self.assertEqual(new_nodes, [
+            TextNode("plain text", TextType.TEXT)
+        ])
 
     def test_delimiter_at_start(self):
         node = TextNode("`code` at start", TextType.TEXT)
