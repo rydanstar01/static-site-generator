@@ -2,30 +2,17 @@ from textnode import TextNode, TextType
 import os
 import shutil
 
-# list recursive directory paths into a single list of filepaths
-def list_recursive_filepaths(path):
-    filepaths = []
-    for entry in os.listdir(path):
-        full_path = os.path.join(path, entry)
-        if os.path.isfile(full_path):
-            filepaths.append(full_path)
-        else:
-            filepaths.extend(list_recursive_filepaths(full_path))
-    return filepaths
-
 # copy files from static to public folder
-def copy_static_to_public(static_filepaths, static_dir_path, public_dir_path):
-    for static_filepath in static_filepaths:
-            rel_path = os.path.relpath(static_filepath, static_dir_path)
-            # print("Getting relative path" + rel_path)
-            public_filepath = os.path.join(public_dir_path, rel_path)
-            # print("Creating public file path for the relative path " + public_filepath)
-            os.makedirs(os.path.dirname(public_filepath), exist_ok=True)
-            # print("Ensured directory existed: "+ os.path.dirname(public_filepath))
-            # print("Started copying...")
-            shutil.copy(static_filepath, public_filepath)
-            # print("Copying successful...")
-
+def copy_static_to_public(src_dir_path, dst_dir_path):
+    os.makedirs(dst_dir_path, exist_ok=True)
+    for entry in os.listdir(src_dir_path):
+        src_file_path = os.path.join(src_dir_path, entry)
+        dst_file_path = os.path.join(dst_dir_path, entry)
+        if os.path.isfile(src_file_path):
+            print(f"Copying {src_file_path} -> {dst_file_path}")
+            shutil.copy(src_file_path, dst_file_path)
+        else:
+            copy_static_to_public(src_file_path, dst_file_path)
 
 def main():
     # node = TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev")
@@ -40,10 +27,7 @@ def main():
     if os.path.exists(public_dir_path):
         shutil.rmtree(public_dir_path)
         # print(">> Deletion successful...")
-    # print("Getting recursive filepaths from static directory")
-    static_filepaths = list_recursive_filepaths(static_dir_path)
-    # print(f">> Operation successful. Got filepaths {static_filepaths}")
-    copy_static_to_public(static_filepaths, static_dir_path, public_dir_path)
+    copy_static_to_public(static_dir_path, public_dir_path)
     
 
 main()
