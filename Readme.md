@@ -4,7 +4,7 @@ This is a Static Site Generator
 ## Architecture
 We'll dive into code in the next chapter, but first, I want to give you a high-level architecture for our static site generator (SSG).
 
-![architecture of SSG](image.png)
+![architecture of SSG](project_architecture.png)
 
 The flow of data through the full system is:
 - Markdown files are in the `/content` directory. A `template.html` file is in the root of the project.
