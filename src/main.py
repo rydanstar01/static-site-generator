@@ -12,6 +12,18 @@ def list_recursive_filepaths(path):
             filepaths.extend(list_recursive_filepaths(full_path))
     return filepaths
 
+def copy_static_to_public(static_filepaths, static_dir_path, public_dir_path):
+    for static_filepath in static_filepaths:
+            rel_path = os.path.relpath(static_filepath, static_dir_path)
+            print("Getting relative path" + rel_path)
+            public_filepath = os.path.join(public_dir_path, rel_path)
+            print("Creating public file path for the relative path " + public_filepath)
+            os.makedirs(os.path.dirname(public_filepath), exist_ok=True)
+            print("Ensured directory existed: "+ os.path.dirname(public_filepath))
+            print("Started copying...")
+            shutil.copy(static_filepath, public_filepath)
+            print("Copying successful...")
+
 
 def main():
     # node = TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev")
@@ -29,21 +41,7 @@ def main():
     print("Getting recursive filepaths from static directory")
     static_filepaths = list_recursive_filepaths(static_dir_path)
     print(f">> Operation successful. Got filepaths {static_filepaths}")
-    for static_filepath in static_filepaths:
-        rel_path = os.path.relpath(static_filepath, static_dir_path)
-        print("Getting relative path" + rel_path)
-        public_filepath = os.path.join(public_dir_path, rel_path)
-        print("Creating public file path for the relative path " + public_filepath)
-        os.makedirs(os.path.dirname(public_filepath), exist_ok=True)
-        print("Ensured directory existed: "+ os.path.dirname(public_filepath))
-        print("Started copying...")
-        shutil.copy(static_filepath, public_filepath)
-        print("Copying successful...")
-    # filepaths = []
-    # for content in dir_contents:
-    #     filepath = os.path.join(static_dir_path, content)
-    #     filepaths.append(filepath)
-    # print(filepaths)
+    copy_static_to_public(static_filepaths, static_dir_path, public_dir_path)
     
 
 main()
