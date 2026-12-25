@@ -24,9 +24,9 @@ class LeafNode(HTMLNode):
         super().__init__(tag, value, None, props)
 
     def to_html(self) -> str:
-        if self.value == None or len(self.value) == 0:
+        if self.value is None:
             raise ValueError("invalid HTML: no value")
-        if self.tag == None:
+        if self.tag is None:
             return f"{self.value}"
         else:
             return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"

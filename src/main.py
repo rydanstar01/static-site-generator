@@ -1,33 +1,24 @@
-from textnode import TextNode, TextType
 import os
 import shutil
+from copystatic import copy_static_to_public
+from gencontent import generate_pages_recursive
 
-# copy files from static to public folder
-def copy_static_to_public(src_dir_path, dst_dir_path):
-    os.makedirs(dst_dir_path, exist_ok=True)
-    for entry in os.listdir(src_dir_path):
-        src_file_path = os.path.join(src_dir_path, entry)
-        dst_file_path = os.path.join(dst_dir_path, entry)
-        if os.path.isfile(src_file_path):
-            print(f"Copying {src_file_path} -> {dst_file_path}")
-            shutil.copy(src_file_path, dst_file_path)
-        else:
-            copy_static_to_public(src_file_path, dst_file_path)
+static_dir_path = "./static"
+public_dir_path = "./public"
+content_dir_path = "./content"
+template_file_path = "./template.html"
 
 def main():
-    # node = TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev")
-    # print(node)
-    current_path = os.getcwd()
-    # print("Getting current path" + current_path)
-    static_dir_path = os.path.join(current_path, 'static')
-    # print("Getting static dir path" + static_dir_path)
-    public_dir_path = os.path.join(current_path, 'public')
-    # print("Getting public dir path" + public_dir_path)
-    # print("Deleting existing folders in public dir path: ")
+    # print("Deleting public directory: ")
     if os.path.exists(public_dir_path):
         shutil.rmtree(public_dir_path)
-        # print(">> Deletion successful...")
+    # print("Copying static files to public directory")
     copy_static_to_public(static_dir_path, public_dir_path)
+    # print("Generating html pages from markdown files recursively")
+    generate_pages_recursive(
+        content_dir_path, 
+        template_file_path, 
+        public_dir_path)
     
-
-main()
+if __name__ == "__main__":
+    main()
