@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from copystatic import copy_static_to_public
+from copystatic import copy_static_to_docs
 from main import main
 
 class TestCopyStatic(unittest.TestCase):
@@ -12,7 +12,7 @@ class TestCopyStatic(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.source = self.root / "static"
-        self.destination = self.root / "public"
+        self.destination = self.root / "docs"
         self.source.mkdir()
 
     def test_copies_root_and_nested_files(self):
@@ -23,7 +23,7 @@ class TestCopyStatic(unittest.TestCase):
 
         (nested / "sample.bin").write_bytes(b"\x00\xff")
 
-        copy_static_to_public(str(self.source), str(self.destination))
+        copy_static_to_docs(str(self.source), str(self.destination))
 
         self.assertEqual(
             (self.destination / "index.css").read_text(),
@@ -38,7 +38,7 @@ class TestCopyStatic(unittest.TestCase):
     def test_preserves_empty_directories(self):
         (self.source / "empty").mkdir()
 
-        copy_static_to_public(str(self.source), str(self.destination))
+        copy_static_to_docs(str(self.source), str(self.destination))
 
         copied = self.destination / "empty"
         self.assertTrue(copied.is_dir())
