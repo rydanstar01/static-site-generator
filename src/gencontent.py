@@ -44,12 +44,12 @@ def generate_page(from_path, template_path, dest_path):
     with open(dest_path, "w") as destination_file:
         destination_file.write(template)
 
-
+# generate html pages from markdown files recursively by called generate_page() function
 def generate_pages_recursive(dir_path_content: str, template_path: str, dest_dir_path: str):
     for path in os.listdir(dir_path_content):
         src_file_path = os.path.join(dir_path_content, path)
         dest_file_path = os.path.join(dest_dir_path, path)
         if os.path.isfile(src_file_path):
-            generate_page(src_file_path, template_path, Path(dest_file_path).with_suffix("html"))
+            generate_page(src_file_path, template_path, Path(dest_file_path).with_suffix(".html"))
         else:
             generate_pages_recursive(src_file_path, template_path, dest_file_path)
